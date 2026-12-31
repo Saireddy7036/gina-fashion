@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gina Fashions | Contemporary Boutique — Ilford, London</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F2EDE4',
+            taupe: '#B8A99A',
+            gold: '#A38B6D',
+            charcoal: '#1A1A1A',
+            muted: '#66635E',
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -20px rgba(26, 26, 26, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1A1A1A;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Subtle fade-in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    /* Hide scrollbar for horizontal category strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal antialiased selection:bg-gold/20 selection:text-charcoal">
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="bg-charcoal text-cream text-[11px] sm:text-xs tracking-[0.16em] uppercase py-2.5 px-4 text-center font-medium">
+    Free UK delivery on orders over £75 &nbsp;|&nbsp; Gina Fashions London
+  </div>
+
+  <!-- 2. STICKY NAVIGATION BAR -->
+  <header id="navbar" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-charcoal/10 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="lg:hidden p-2 -ml-2 text-charcoal hover:text-gold transition-colors" aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#" class="font-serif text-2xl sm:text-3xl tracking-tight font-semibold text-charcoal flex items-center gap-2">
+          Gina Fashions
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-xs tracking-[0.12em] uppercase font-medium">
+          <a href="#catalog" onclick="filterByCategory('All')" class="hover:text-gold transition-colors">Shop All</a>
+          <a href="#catalog" onclick="filterByCategory('Jeans')" class="hover:text-gold transition-colors">Jeans</a>
+          <a href="#catalog" onclick="filterByCategory('Trousers')" class="hover:text-gold transition-colors">Trousers</a>
+          <a href="#catalog" onclick="filterByCategory('Shirts')" class="hover:text-gold transition-colors">Shirts</a>
+          <a href="#catalog" onclick="filterByCategory('T-Shirts')" class="hover:text-gold transition-colors">T-Shirts</a>
+          <a href="#catalog" onclick="filterByCategory('Trainers')" class="hover:text-gold transition-colors">Trainers</a>
+          <a href="#about" class="hover:text-gold transition-colors">About</a>
+          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+
+        <!-- Utility Icons -->
+        <div class="flex items-center gap-3 sm:gap-5">
+          <!-- Search Toggle -->
+          <button id="searchToggleBtn" class="p-2 text-charcoal hover:text-gold transition-colors" aria-label="Search">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Account / Login Button -->
+          <div class="relative">
+            <button
+              id="accountBtn"
+              onclick="handleAccountBtnClick()"
+              class="flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-charcoal/15 hover:border-charcoal text-xs font-medium text-charcoal transition-colors"
+              aria-label="Account"
+            >
+              <i data-lucide="user" class="w-4 h-4"></i>
+              <span id="accountBtnLabel" class="hidden sm:inline">Log In</span>
+            </button>
+
+            <!-- Logged-In Account Dropdown -->
+            <div
+              id="accountDropdown"
+              class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-editorial border border-charcoal/10 py-2 z-50"
+            >
+              <div class="px-4 py-2.5 border-b border-charcoal/10">
+                <p id="dropdownUserName" class="font-serif text-sm font-semibold text-charcoal truncate">User</p>
+                <p id="dropdownUserEmail" class="text-[11px] text-muted truncate">user@example.com</p>
+              </div>
+              <button
+                onclick="openMyAccountModal(); closeAccountDropdown();"
+                class="w-full text-left px-4 py-2.5 text-xs font-medium text-charcoal hover:bg-sand/70 flex items-center gap-2.5 transition-colors"
+              >
+                <i data-lucide="package" class="w-4 h-4 text-gold"></i>
+                My Account &amp; Orders
+              </button>
+              <button
+                onclick="logout(); closeAccountDropdown();"
+                class="w-full text-left px-4 py-2.5 text-xs font-medium text-red-700 hover:bg-red-50 flex items-center gap-2.5 transition-colors"
+              >
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                Log Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Wishlist Toggle -->
+          <button id="wishlistBtn" class="relative p-2 text-charcoal hover:text-gold transition-colors" aria-label="Wishlist">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="wishlistBadge" class="hidden absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-gold text-white text-[10px] font-semibold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Shopping Cart Toggle -->
+          <button id="cartBtn" class="relative p-2 text-charcoal hover:text-gold transition-colors" aria-label="Shopping Bag">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cartBadge" class="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-charcoal text-cream text-[10px] font-semibold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="searchBarContainer" class="hidden pb-4 pt-1 border-t border-charcoal/5">
+        <div class="relative max-w-xl mx-auto">
+          <i data-lucide="search" class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search jeans, trousers, shirts, t-shirts, trainers..."
+            class="w-full pl-11 pr-10 py-2.5 rounded-full bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold transition-colors"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-charcoal" aria-label="Clear search">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cream border-t border-charcoal/10 px-6 py-5 space-y-4">
+      <div class="grid grid-cols-2 gap-3 text-sm uppercase tracking-wider font-medium">
+        <a href="#catalog" onclick="filterByCategory('All'); closeMobileMenu();" class="py-1.5 hover:text-gold">Shop All</a>
+        <a href="#catalog" onclick="filterByCategory('Jeans'); closeMobileMenu();" class="py-1.5 hover:text-gold">Jeans</a>
+        <a href="#catalog" onclick="filterByCategory('Trousers'); closeMobileMenu();" class="py-1.5 hover:text-gold">Trousers</a>
+        <a href="#catalog" onclick="filterByCategory('Shirts'); closeMobileMenu();" class="py-1.5 hover:text-gold">Shirts</a>
+        <a href="#catalog" onclick="filterByCategory('T-Shirts'); closeMobileMenu();" class="py-1.5 hover:text-gold">T-Shirts</a>
+        <a href="#catalog" onclick="filterByCategory('Trainers'); closeMobileMenu();" class="py-1.5 hover:text-gold">Trainers</a>
+        <a href="#about" onclick="closeMobileMenu();" class="py-1.5 hover:text-gold">About</a>
+        <a href="#contact" onclick="closeMobileMenu();" class="py-1.5 hover:text-gold">Contact</a>
+      </div>
+      <!-- Mobile Account Controls -->
+      <div id="mobileAccountSection" class="pt-3 border-t border-charcoal/10 flex flex-wrap gap-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. HERO SECTION -->
+    <section class="relative overflow-hidden bg-sand">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[78vh] lg:min-h-[82vh] items-center">
+          <!-- Hero Text Content -->
+          <div class="lg:col-span-6 px-6 sm:px-10 lg:px-14 py-16 lg:py-24 z-10 order-2 lg:order-1">
+            <p class="text-xs tracking-[0.22em] uppercase text-gold font-semibold mb-4">
+              Ilford, London &nbsp;&middot;&nbsp; Autumn / Winter Edit
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.1] tracking-tight text-charcoal mb-6">
+              Effortless Style, <span class="italic font-normal">Curated Daily</span>
+            </h1>
+            <p class="text-muted text-base sm:text-lg leading-relaxed max-w-lg mb-8">
+              Discover refined wardrobe staples designed for modern living—from tailored wide-leg trousers and raw indigo denim to crisp poplin shirts and minimalist leather trainers.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#catalog"
+                onclick="filterByCategory('All')"
+                class="inline-flex items-center gap-2.5 bg-charcoal text-cream px-8 py-4 rounded-full text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors duration-300 shadow-editorial"
+              >
+                Shop Collection
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#about"
+                class="inline-flex items-center gap-2 border border-charcoal/25 text-charcoal px-7 py-4 rounded-full text-xs uppercase tracking-[0.16em] font-medium hover:border-charcoal hover:bg-white/60 transition-colors"
+              >
+                Our Story
+              </a>
+            </div>
+            <!-- Trust Highlights -->
+            <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-charcoal/10 max-w-md">
+              <div>
+                <p class="font-serif text-xl font-semibold text-charcoal">Free</p>
+                <p class="text-[11px] text-muted uppercase tracking-wider mt-0.5">UK Delivery £75+</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl font-semibold text-charcoal">15+</p>
+                <p class="text-[11px] text-muted uppercase tracking-wider mt-0.5">Curated Staples</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl font-semibold text-charcoal">30-Day</p>
+                <p class="text-[11px] text-muted uppercase tracking-wider mt-0.5">Easy Returns</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Editorial Image -->
+          <div class="lg:col-span-6 relative h-[420px] sm:h-[520px] lg:h-full order-1 lg:order-2">
+            <img
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85"
+              alt="Gina Fashions curated editorial wardrobe"
+              onerror="this.onerror=null; this.src='https://placehold.co/900x1100/E6DDD0/1A1A1A?text=Gina+Fashions';"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/20 via-transparent to-transparent"></div>
+            <!-- Floating Editorial Tag -->
+            <div class="hidden sm:block absolute bottom-8 left-8 bg-cream/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-editorial border border-white/60">
+              <p class="text-[10px] uppercase tracking-[0.18em] text-gold font-semibold">Boutique Highlight</p>
+              <p class="font-serif text-base text-charcoal mt-0.5">Classic Leather Low-Top Trainers — £85</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATEGORY FILTER & PRODUCT CATALOG -->
+    <section id="catalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-2">The Collection</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal">Curated Wardrobe Essentials</h2>
+        </div>
+        <p id="productCountLabel" class="text-sm text-muted">Showing 15 pieces</p>
+      </div>
+
+      <!-- Filter Tabs & Sorting Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 mb-10 border-b border-charcoal/10">
+        <!-- Category Filter Tabs -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Sorting Dropdown -->
+        <div class="flex items-center gap-3 self-start lg:self-auto shrink-0">
+          <label for="sortSelect" class="text-xs uppercase tracking-wider text-muted font-medium">Sort by:</label>
+          <select
+            id="sortSelect"
+            class="bg-white border border-charcoal/15 rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-charcoal focus:outline-none focus:border-gold cursor-pointer"
+          >
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
+        <!-- Products rendered via JavaScript -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center py-20">
+        <i data-lucide="search-x" class="w-10 h-10 text-taupe mx-auto mb-3"></i>
+        <h3 class="font-serif text-2xl text-charcoal mb-2">No pieces found</h3>
+        <p class="text-muted text-sm mb-6">Try adjusting your search query or selecting another category.</p>
+        <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-charcoal text-cream text-xs uppercase tracking-wider hover:bg-gold transition-colors">
+          View All Products
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT US / BRAND STORY SECTION -->
+    <section id="about" class="py-20 sm:py-28 bg-sand/70 border-y border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Image -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-editorial aspect-[4/5] max-h-[560px] w-full">
+              <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85"
+                alt="Gina Fashions boutique interior"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x1000/E6DDD0/1A1A1A?text=Gina+Fashions+London';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Story Content -->
+          <div class="lg:col-span-6 space-y-6">
+            <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Our Story</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-charcoal leading-tight">
+              Everyday Tailoring, Rooted in London
+            </h2>
+            <p class="text-muted text-base leading-relaxed">
+              Founded with Gina Lazar's vision for effortless, refined dressing, <strong class="text-charcoal font-medium">Gina Fashions</strong> is a contemporary clothing and footwear boutique based in Ilford, London. We believe great style begins with thoughtful silhouettes, honest fabrics, and versatile staples that transition seamlessly from weekday polish to weekend ease.
+            </p>
+            <p class="text-muted text-base leading-relaxed">
+              From our signature high-waisted denim and pleated trousers to crisp poplin shirts and minimalist leather trainers, every piece in our collection is selected to elevate your daily wardrobe with quiet confidence.
+            </p>
+
+            <!-- Brand Heritage Details -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-charcoal/10">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-muted">Founder</p>
+                <p class="font-serif text-lg text-charcoal mt-0.5">Gina Lazar</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-muted">Location</p>
+                <p class="font-serif text-lg text-charcoal mt-0.5">Ilford, London</p>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-muted">Record Date</p>
+                <p class="font-serif text-lg text-charcoal mt-0.5">04/05/1998</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT & STORE INFORMATION SECTION -->
+    <section id="contact" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">Get in Touch</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal mb-3">Contact &amp; Store Information</h2>
+        <p class="text-muted text-sm sm:text-base">
+          Questions about sizing, styling, or an existing order? Reach out to Gina Fashions directly using the details below or send us a message.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <!-- Store Details Card -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-8 sm:p-10 border border-charcoal/10 shadow-editorial space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">Boutique Record</p>
+            <h3 class="font-serif text-2xl text-charcoal">Gina Fashions</h3>
+          </div>
+
+          <div class="space-y-5 pt-4 border-t border-charcoal/10 text-sm">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-sand flex items-center justify-center shrink-0 text-charcoal">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-muted font-medium">Email</p>
+                <a href="mailto:ginalazar3@gmail.com" class="text-charcoal font-medium hover:text-gold transition-colors">ginalazar3@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-sand flex items-center justify-center shrink-0 text-charcoal">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-muted font-medium">Phone</p>
+                <a href="tel:07552502415" class="text-charcoal font-medium hover:text-gold transition-colors">07552 502415</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-sand flex items-center justify-center shrink-0 text-charcoal">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-muted font-medium">Address</p>
+                <p class="text-charcoal font-medium">92 Northwood Gardens, IG5 0AD</p>
+                <p class="text-xs text-muted mt-0.5">Ilford, London, United Kingdom</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-sand flex items-center justify-center shrink-0 text-charcoal">
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-charcoal/10">
+            <p class="text-xs text-muted leading-relaxed">
+              Customer Care Hours: Monday – Saturday, 9:30 AM – 6:30 PM GMT
+            </p>
+          </div>
+        </div>
+
+        <!-- Contact Inquiry Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-charcoal/10 shadow-editorial">
+          <h3 class="font-serif text-2xl text-charcoal mb-6">Send an Inquiry</h3>
+          <form id="contactForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contactName" class="block text-xs uppercase tracking-wider text-muted font-medium mb-2">Your Name</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  required
+                  placeholder="Jane Doe"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/15 text-sm focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+              <div>
+                <label for="contactEmail" class="block text-xs uppercase tracking-wider text-muted font-medium mb-2">Email Address</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/15 text-sm focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+            </div>
+            <div>
+              <label for="contactMessage" class="block text-xs uppercase tracking-wider text-muted font-medium mb-2">Message</label>
+              <textarea
+                id="contactMessage"
+                rows="5"
+                required
+                placeholder="How can we help you today?"
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-charcoal/15 text-sm focus:outline-none focus:border-gold transition-colors resize-none"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 bg-charcoal text-cream px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors w-full sm:w-auto"
+            >
+              Send Message
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="bg-charcoal text-cream pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream/10">
+        <!-- Brand & Newsletter -->
+        <div class="space-y-4">
+          <a href="#" class="font-serif text-2xl font-semibold tracking-tight">Gina Fashions</a>
+          <p class="text-cream/70 text-sm leading-relaxed">
+            Contemporary clothing and footwear curated daily in Ilford, London.
+          </p>
+          <form id="newsletterForm" class="pt-2 flex items-center gap-2">
+            <input
+              type="email"
+              required
+              placeholder="Your email address"
+              class="w-full px-4 py-2.5 rounded-full bg-cream/10 border border-cream/20 text-sm text-cream placeholder:text-cream/50 focus:outline-none focus:border-gold"
+            />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-gold text-cream text-xs uppercase tracking-wider font-medium hover:bg-cream hover:text-charcoal transition-colors shrink-0">
+              Join
+            </button>
+          </form>
+        </div>
+
+        <!-- Quick Shop Links -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-4">Quick Shop</h4>
+          <ul class="space-y-2.5 text-sm text-cream/80">
+            <li><a href="#catalog" onclick="filterByCategory('Jeans')" class="hover:text-gold transition-colors">Jeans</a></li>
+            <li><a href="#catalog" onclick="filterByCategory('Trousers')" class="hover:text-gold transition-colors">Trousers</a></li>
+            <li><a href="#catalog" onclick="filterByCategory('Shirts')" class="hover:text-gold transition-colors">Shirts</a></li>
+            <li><a href="#catalog" onclick="filterByCategory('T-Shirts')" class="hover:text-gold transition-colors">T-Shirts</a></li>
+            <li><a href="#catalog" onclick="filterByCategory('Trainers')" class="hover:text-gold transition-colors">Trainers</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-4">Customer Care</h4>
+          <ul class="space-y-2.5 text-sm text-cream/80">
+            <li><a href="#about" class="hover:text-gold transition-colors">About Us</a></li>
+            <li><a href="#contact" class="hover:text-gold transition-colors">Contact Boutique</a></li>
+            <li><a href="#catalog" class="hover:text-gold transition-colors">Free UK Delivery (£75+)</a></li>
+            <li><a href="#contact" class="hover:text-gold transition-colors">Returns &amp; Exchanges</a></li>
+            <li><a href="#contact" class="hover:text-gold transition-colors">Size Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Full Contact Details -->
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-4">Boutique Details</h4>
+          <ul class="space-y-2.5 text-sm text-cream/80">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+              <a href="mailto:ginalazar3@gmail.com" class="hover:text-gold transition-colors">ginalazar3@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+              <a href="tel:07552502415" class="hover:text-gold transition-colors">07552 502415</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+              <span>92 Northwood Gardens IG5 0AD</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="calendar" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+              <span>04/05/1998</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+        <p>&copy; 2026 Gina Fashions. All rights reserved.</p>
+        <p>Prices shown in GBP (£) &middot; Ilford, London</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5. QUICK VIEW PRODUCT MODAL -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-charcoal/10 max-h-[92vh] overflow-y-auto relative">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-charcoal hover:text-cream flex items-center justify-center transition-colors shadow" aria-label="Close quick view">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cartDrawerOverlay" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs transition-opacity" onclick="closeCart()"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- Cart Header -->
+    <div class="px-6 py-5 border-b border-charcoal/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h3 class="font-serif text-2xl text-charcoal">Your Bag</h3>
+        <span id="cartDrawerCount" class="text-xs px-2.5 py-0.5 rounded-full bg-sand text-charcoal font-medium">0</span>
+      </div>
+      <button onclick="closeCart()" class="p-2 rounded-full hover:bg-sand transition-colors" aria-label="Close shopping bag">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Free UK Delivery Progress Bar -->
+    <div class="px-6 py-4 bg-sand/70 border-b border-charcoal/10">
+      <p id="deliveryMessage" class="text-xs text-charcoal font-medium mb-2">
+        Add £75.00 more for Free UK Delivery
+      </p>
+      <div class="w-full h-1.5 bg-charcoal/10 rounded-full overflow-hidden">
+        <div id="deliveryProgress" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Footer -->
+    <div id="cartFooter" class="px-6 py-5 border-t border-charcoal/10 bg-white space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-muted">Subtotal</span>
+        <span id="cartSubtotal" class="font-serif text-xl font-semibold text-charcoal">£0.00</span>
+      </div>
+      <p class="text-[11px] text-muted">Free UK delivery on orders over £75. Taxes included.</p>
+      <button
+        onclick="openCheckoutModal()"
+        id="checkoutBtn"
+        class="w-full py-3.5 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <div id="wishlistOverlay" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs" onclick="closeWishlist()"></div>
+  <aside id="wishlistDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="px-6 py-5 border-b border-charcoal/10 flex items-center justify-between">
+      <h3 class="font-serif text-2xl text-charcoal">Saved Wishlist</h3>
+      <button onclick="closeWishlist()" class="p-2 rounded-full hover:bg-sand transition-colors" aria-label="Close wishlist">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+  </aside>
+
+  <!-- CHECKOUT SIMULATION MODAL -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-charcoal/10 max-h-[92vh] overflow-y-auto relative">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-sand transition-colors" aria-label="Close checkout">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="checkoutFormView">
+        <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-1">Gina Fashions Checkout</p>
+        <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-6">Complete Your Order</h3>
+        <form id="checkoutForm" class="space-y-4">
+          <div>
+            <label for="checkoutName" class="block text-xs uppercase tracking-wider text-muted mb-1.5">Full Name</label>
+            <input id="checkoutName" type="text" required placeholder="Gina Lazar" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="checkoutEmail" class="block text-xs uppercase tracking-wider text-muted mb-1.5">Email</label>
+            <input id="checkoutEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="checkoutAddress" class="block text-xs uppercase tracking-wider text-muted mb-1.5">Shipping Address (UK)</label>
+            <input id="checkoutAddress" type="text" required placeholder="92 Northwood Gardens, IG5 0AD" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div class="pt-3 border-t border-charcoal/10 flex items-center justify-between text-sm">
+            <span class="text-muted">Order Total</span>
+            <span id="checkoutTotal" class="font-serif text-xl font-semibold text-charcoal">£0.00</span>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors">
+            Place Order
+          </button>
+        </form>
+      </div>
+
+      <div id="checkoutSuccessView" class="hidden text-center py-6 space-y-4">
+        <div class="w-14 h-14 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto">
+          <i data-lucide="check" class="w-7 h-7"></i>
+        </div>
+        <h3 class="font-serif text-3xl text-charcoal">Thank You!</h3>
+        <p class="text-sm text-muted max-w-sm mx-auto">
+          Your order with Gina Fashions has been confirmed and saved to your account history.
+        </p>
+        <p id="orderRefNumber" class="text-xs uppercase tracking-widest text-gold font-semibold">Order #GF-10492</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="closeCheckoutModal(); openMyAccountModal();" class="px-6 py-3 rounded-full border border-charcoal/20 text-charcoal text-xs uppercase tracking-wider hover:border-charcoal transition-colors">
+            View Orders
+          </button>
+          <button onclick="closeCheckoutModal()" class="px-8 py-3 rounded-full bg-charcoal text-cream text-xs uppercase tracking-wider hover:bg-gold transition-colors">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (LOGIN / SIGN UP) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-charcoal/10 max-h-[92vh] overflow-y-auto relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-sand transition-colors" aria-label="Close authentication modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-1">Gina Fashions</p>
+      <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-4">Customer Account</h3>
+
+      <!-- Protected Checkout Notice Banner -->
+      <div id="authCheckoutBanner" class="hidden mb-5 p-3.5 rounded-2xl bg-gold/15 border border-gold/30 text-charcoal text-xs flex items-start gap-2.5">
+        <i data-lucide="lock" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+        <span>Please log in or sign up to complete your checkout.</span>
+      </div>
+
+      <!-- Switchable Tabs -->
+      <div class="grid grid-cols-2 p-1 rounded-full bg-sand mb-6">
+        <button
+          id="tabLoginBtn"
+          onclick="switchAuthTab('login')"
+          class="py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all bg-charcoal text-cream shadow-sm"
+        >
+          Log In
+        </button>
+        <button
+          id="tabSignupBtn"
+          onclick="switchAuthTab('signup')"
+          class="py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all text-charcoal/70 hover:text-charcoal"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Inline Feedback Message -->
+      <div id="authMessage" class="hidden mb-4 px-4 py-2.5 rounded-xl text-xs font-medium"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-xs uppercase tracking-wider text-muted font-medium mb-1.5">Email Address</label>
+          <input
+            id="loginEmail"
+            type="email"
+            required
+            placeholder="ginalazar3@gmail.com"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold"
+          />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs uppercase tracking-wider text-muted font-medium mb-1.5">Password</label>
+          <input
+            id="loginPassword"
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors"
+        >
+          Log In
+        </button>
+        <div class="p-3 rounded-xl bg-white/80 border border-charcoal/10 text-[11px] text-muted text-center">
+          Demo account: <strong class="text-charcoal">ginalazar3@gmail.com</strong> &middot; Password: <strong class="text-charcoal">password123</strong>
+        </div>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signupForm" class="hidden space-y-4">
+        <div>
+          <label for="signupName" class="block text-xs uppercase tracking-wider text-muted font-medium mb-1.5">Full Name</label>
+          <input
+            id="signupName"
+            type="text"
+            required
+            placeholder="Jane Doe"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold"
+          />
+        </div>
+        <div>
+          <label for="signupEmail" class="block text-xs uppercase tracking-wider text-muted font-medium mb-1.5">Email Address</label>
+          <input
+            id="signupEmail"
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold"
+          />
+        </div>
+        <div>
+          <label for="signupPassword" class="block text-xs uppercase tracking-wider text-muted font-medium mb-1.5">Password</label>
+          <input
+            id="signupPassword"
+            type="password"
+            required
+            minlength="6"
+            placeholder="Minimum 6 characters"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold"
+          />
+        </div>
+        <div>
+          <label for="signupConfirmPassword" class="block text-xs uppercase tracking-wider text-muted font-medium mb-1.5">Confirm Password</label>
+          <input
+            id="signupConfirmPassword"
+            type="password"
+            required
+            minlength="6"
+            placeholder="Re-enter your password"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-gold"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors"
+        >
+          Create Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MY ACCOUNT & ORDER HISTORY MODAL -->
+  <div id="myAccountModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-charcoal/10 max-h-[90vh] overflow-y-auto relative">
+      <button onclick="closeMyAccountModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-sand transition-colors" aria-label="Close account modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-1">My Account</p>
+      <h3 id="myAccountName" class="font-serif text-2xl sm:text-3xl text-charcoal">Welcome back</h3>
+      <p id="myAccountEmail" class="text-sm text-muted mt-0.5 mb-6">user@example.com</p>
+
+      <div class="border-t border-charcoal/10 pt-5">
+        <h4 class="text-xs uppercase tracking-[0.16em] text-muted font-semibold mb-4">Recent Order History</h4>
+        <div id="orderHistoryList" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-charcoal/10 flex items-center justify-between gap-3">
+        <button
+          onclick="logout(); closeMyAccountModal();"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-red-200 text-red-700 text-xs uppercase tracking-wider font-medium hover:bg-red-50 transition-colors"
+        >
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          Log Out
+        </button>
+        <button
+          onclick="closeMyAccountModal()"
+          class="px-6 py-2.5 rounded-full bg-charcoal text-cream text-xs uppercase tracking-wider font-medium hover:bg-gold transition-colors"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-charcoal text-cream px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5">
+      <i data-lucide="check-circle" class="w-4 h-4 text-gold"></i>
+      <span id="toastMessage">Added to bag</span>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // 1. PRODUCT CATALOG (15 realistic products, 3 per category)
+    const PRODUCTS = [
+      // JEANS
+      {
+        id: 'jeans-1',
+        name: 'Mens Rom Straight Leg Cotton Jeans',
+        category: 'Jeans',
+        price: 25.00,
+        featured: 1,
+        description: 'Cut from structured 12oz organic cotton denim with a flattering high rise and timeless straight leg silhouette.',
+        image: 'https://cdn.media.amplience.net/i/frasersdev/64008793_o?fmt=auto&upscale=false&w=1534&h=1534&v=20250310170811&sm=scaleFit&$h-ttl$',
+        colors: [
+          { name: 'Mid Blue', hex: '#4A6FA5' },
+          { name: 'Washed Black', hex: '#2D2D2D' },
+          { name: 'Ecru', hex: '#EFECE6' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'jeans-2',
+        name: 'Mens Cargo Relaxed-Fit Jeans',
+        category: 'Jeans',
+        price: 15.00,
+        featured: 2,
+        description: 'Relaxed through the hip and gently tapered at the ankle, finished in a softly faded vintage indigo wash.',
+        image: 'https://cdn.media.amplience.net/i/frasersdev/32033003_o?fmt=auto&upscale=false&w=345&h=345&v=1&sm=c&$h-ttl$',
+        colors: [
+          { name: 'Light Vintage', hex: '#8AA4C1' },
+          { name: 'Stone Wash', hex: '#5E748C' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'jeans-3',
+        name: 'Glenn 356 Jean',
+        category: 'Jeans',
+        price: 21.99,
+        featured: 3,
+        description: 'Deep unwashed indigo denim crafted with a hint of stretch for crisp everyday comfort and clean tailoring.',
+        image: 'https://cdn.media.amplience.net/i/frasersdev/65988003_o?fmt=auto&upscale=false&w=345&h=345&v=1&sm=c&$h-ttl$',
+        colors: [
+          { name: 'Raw Indigo', hex: '#1F2A44' },
+          { name: 'Charcoal', hex: '#3A3A3A' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'jeans-4',
+        name: 'Mens Belted Cotton Straight Jeans',
+        category: 'Jeans',
+        price: 32,
+        featured: 4,
+        description: 'Deep unwashed indigo denim crafted with a hint of stretch for crisp everyday comfort and clean tailoring.',
+        image: 'https://cdn.media.amplience.net/i/frasersdev/64875018_o?fmt=auto&upscale=false&w=1534&h=1534&v=20250311160546&sm=scaleFit&$h-ttl$',
+        colors: [
+          { name: 'Raw Indigo', hex: '#1F2A44' },
+          { name: 'Charcoal', hex: '#3A3A3A' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+
+      // TROUSERS
+      {
+        id: 'trousers-1',
+        name: 'Tailored Wide-Leg Trousers',
+        category: 'Trousers',
+        price: 68,
+        featured: 4,
+        description: 'Fluid draped trousers featuring crisp front pleats, side slip pockets, and a refined wide-leg fall.',
+        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Warm Taupe', hex: '#B8A99A' },
+          { name: 'Noir Black', hex: '#1A1A1A' },
+          { name: 'Cream', hex: '#EDE8DF' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'trousers-2',
+        name: 'Pleated Chino Trousers',
+        category: 'Trousers',
+        price: 55,
+        featured: 5,
+        description: 'Brushed cotton twill chinos tailored with subtle waist pleats for an effortless smart-casual profile.',
+        image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Sand', hex: '#CBBBA0' },
+          { name: 'Olive', hex: '#5C6148' },
+          { name: 'Navy', hex: '#222E42' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'trousers-3',
+        name: 'Relaxed Linen-Blend Trousers',
+        category: 'Trousers',
+        price: 60,
+        featured: 6,
+        description: 'Breathable linen-viscose blend with a clean elasticated back waist and airy straight-leg silhouette.',
+        image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Oatmeal', hex: '#DDD3C4' },
+          { name: 'Espresso', hex: '#4A3B32' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+
+      // SHIRTS
+      {
+        id: 'shirts-1',
+        name: 'Crisp Poplin Button-Down Shirt',
+        category: 'Shirts',
+        price: 48,
+        featured: 7,
+        description: 'Tailored from smooth long-staple cotton poplin with mother-of-pearl buttons and a structured collar.',
+        image: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Optic White', hex: '#FFFFFF' },
+          { name: 'Sky Blue', hex: '#A9C4D9' },
+          { name: 'Blush', hex: '#E6CFC9' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'shirts-2',
+        name: 'Oversized Striped Oxford Shirt',
+        category: 'Shirts',
+        price: 52,
+        featured: 8,
+        description: 'Relaxed boyfriend-fit Oxford shirt woven with fine yarn-dyed stripes—perfect tucked in or worn open.',
+        image: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Blue Stripe', hex: '#7C9BBF' },
+          { name: 'Taupe Stripe', hex: '#A9998A' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'shirts-3',
+        name: 'Satin Drape Blouse Shirt',
+        category: 'Shirts',
+        price: 58,
+        featured: 9,
+        description: 'Lustrous satin-finish blouse with softly gathered cuffs and a fluid drape that elevates evening or office looks.',
+        image: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Champagne', hex: '#E5D5C0' },
+          { name: 'Midnight', hex: '#1B1F2A' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+
+      // T-SHIRTS
+      {
+        id: 'tshirts-1',
+        name: 'Heavyweight Cotton Crewneck Tee',
+        category: 'T-Shirts',
+        price: 28,
+        featured: 10,
+        description: 'Our signature 240gsm combed cotton tee with a ribbed collar and clean boxy fit that holds its shape.',
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'White', hex: '#FFFFFF' },
+          { name: 'Black', hex: '#1A1A1A' },
+          { name: 'Stone', hex: '#C6BEB5' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'tshirts-2',
+        name: 'Relaxed Graphic Studio Tee',
+        category: 'T-Shirts',
+        price: 32,
+        featured: 11,
+        description: 'Soft-washed jersey tee featuring minimalist editorial studio typography in muted tonal ink.',
+        image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Washed Charcoal', hex: '#434343' },
+          { name: 'Off-White', hex: '#F3EFE9' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+      {
+        id: 'tshirts-3',
+        name: 'Essential Ribbed Fitted Tee',
+        category: 'T-Shirts',
+        price: 25,
+        featured: 12,
+        description: 'Fine micro-rib cotton stretch tee designed as an effortless layering staple under blazers or knitwear.',
+        image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Espresso', hex: '#4B3C33' },
+          { name: 'Cream', hex: '#EFECE6' },
+          { name: 'Black', hex: '#1A1A1A' },
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      },
+
+      // TRAINERS
+      {
+        id: 'trainers-1',
+        name: 'Classic Leather Low-Top Trainers',
+        category: 'Trainers',
+        price: 85,
+        featured: 13,
+        description: 'Supple full-grain leather low-tops set on a cushioned cup sole for clean, all-day London comfort.',
+        image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Chalk White', hex: '#F5F5F0' },
+          { name: 'White / Taupe', hex: '#C7B8A8' },
+        ],
+        sizes: ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+      },
+      {
+        id: 'trainers-2',
+        name: 'Chunky Retro Runner Trainers',
+        category: 'Trainers',
+        price: 95,
+        featured: 14,
+        description: '90s-inspired layered mesh and suede runners finished with a sculpted lightweight midsole.',
+        image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Cream / Gold', hex: '#D8C7B2' },
+          { name: 'Slate Grey', hex: '#7A7E82' },
+        ],
+        sizes: ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+      },
+      {
+        id: 'trainers-3',
+        name: 'Minimalist Suede Court Trainers',
+        category: 'Trainers',
+        price: 88,
+        featured: 15,
+        description: 'Brushed Italian-style suede uppers paired with a subtle gum rubber sole for understated sophistication.',
+        image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80',
+        colors: [
+          { name: 'Sand Suede', hex: '#C2B29F' },
+          { name: 'Charcoal Suede', hex: '#383838' },
+        ],
+        sizes: ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10'],
+      },
+    ];
+
+    const CATEGORIES = ['All', 'Jeans', 'Trousers', 'Shirts', 'T-Shirts', 'Trainers'];
+    const FREE_DELIVERY_THRESHOLD = 75;
+
+    // Storage Keys
+    const STORAGE_KEYS = {
+      USERS: 'gina_fashions_users',
+      SESSION: 'gina_fashions_session',
+      CART: 'gina_fashions_cart',
+      WISHLIST: 'gina_fashions_wishlist',
+      ORDERS: 'gina_fashions_orders',
+    };
+
+    // 2. APPLICATION STATE
+    let state = {
+      activeCategory: 'All',
+      sortBy: 'featured',
+      searchQuery: '',
+      cart: [],
+      wishlist: [],
+      users: [],
+      currentUser: null,
+      orders: [],
+      pendingCheckout: false,
+      quickViewProduct: null,
+      quickViewColor: '',
+      quickViewSize: '',
+      quickViewQty: 1,
+    };
+
+    function loadPersistedState() {
+      try {
+        const storedUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+        // Pre-seed demo account if not already present
+        const hasDemo = storedUsers.some((u) => u.email.toLowerCase() === 'ginalazar3@gmail.com');
+        if (!hasDemo) {
+          storedUsers.unshift({
+            name: 'Gina Lazar',
+            email: 'ginalazar3@gmail.com',
+            password: 'password123',
+          });
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(storedUsers));
+        }
+        state.users = storedUsers;
+
+        const sessionEmail = localStorage.getItem(STORAGE_KEYS.SESSION);
+        if (sessionEmail) {
+          state.currentUser = state.users.find((u) => u.email.toLowerCase() === sessionEmail.toLowerCase()) || null;
+        }
+
+        state.cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || '[]');
+        state.wishlist = JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST) || '[]');
+        state.orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      } catch (err) {
+        console.warn('Could not load localStorage state:', err);
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+    }
+
+    function saveWishlist() {
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(state.wishlist));
+    }
+
+    function saveUsers() {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
+    }
+
+    function saveOrders() {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+    }
+
+    // 3. INITIALIZE APP
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      renderCategoryTabs();
+      renderProducts();
+      updateBadges();
+      updateAccountUI();
+      setupEventListeners();
+      lucide.createIcons();
+    });
+
+    function setupEventListeners() {
+      // Mobile menu
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Search toggle
+      document.getElementById('searchToggleBtn').addEventListener('click', () => {
+        const container = document.getElementById('searchBarContainer');
+        container.classList.toggle('hidden');
+        if (!container.classList.contains('hidden')) {
+          document.getElementById('searchInput').focus();
+        }
+      });
+
+      // Search input
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', !state.searchQuery);
+        renderProducts();
+      });
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearBtn.classList.add('hidden');
+        renderProducts();
+      });
+
+      // Sort dropdown
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      // Cart & Wishlist drawer triggers
+      document.getElementById('cartBtn').addEventListener('click', openCart);
+      document.getElementById('wishlistBtn').addEventListener('click', openWishlist);
+
+      // Contact form submission
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Thank you! Your message has been sent to Gina Fashions.');
+      });
+
+      // Newsletter form submission
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Welcome to Gina Fashions! You are subscribed.');
+      });
+
+      // Checkout form submission
+      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ref = 'GF-' + Math.floor(10000 + Math.random() * 90000);
+        const total = getCartSubtotal();
+        const address = document.getElementById('checkoutAddress').value.trim();
+        const itemCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
+
+        if (state.currentUser) {
+          state.orders.unshift({
+            ref,
+            email: state.currentUser.email.toLowerCase(),
+            date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+            total,
+            itemCount,
+            address,
+          });
+          saveOrders();
+        }
+
+        document.getElementById('orderRefNumber').textContent = `Order #${ref}`;
+        document.getElementById('checkoutFormView').classList.add('hidden');
+        document.getElementById('checkoutSuccessView').classList.remove('hidden');
+        state.cart = [];
+        saveCart();
+        updateBadges();
+        renderCart();
+      });
+
+      // Auth forms
+      document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
+      document.getElementById('signupForm').addEventListener('submit', handleSignupSubmit);
+
+      // Close account dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        const dropdown = document.getElementById('accountDropdown');
+        const btn = document.getElementById('accountBtn');
+        if (dropdown && btn && !dropdown.contains(e.target) && !btn.contains(e.target)) {
+          dropdown.classList.add('hidden');
+        }
+      });
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    // 4. CATEGORY TABS & FILTERING
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.activeCategory === cat;
+        return `
+          <button
+            onclick="filterByCategory('${cat}')"
+            class="px-5 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium transition-all whitespace-nowrap ${
+              isActive
+                ? 'bg-charcoal text-cream shadow-sm'
+                : 'bg-white text-charcoal/80 border border-charcoal/15 hover:border-charcoal'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByCategory(category) {
+      state.activeCategory = category;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.activeCategory = 'All';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('sortSelect').value = 'featured';
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    // 5. RENDER PRODUCTS
+    function renderProducts() {
+      let filtered = PRODUCTS.filter((p) => {
+        const matchesCat = state.activeCategory === 'All' || p.category === state.activeCategory;
+        const matchesSearch =
+          !state.searchQuery ||
+          p.name.toLowerCase().includes(state.searchQuery) ||
+          p.category.toLowerCase().includes(state.searchQuery) ||
+          p.description.toLowerCase().includes(state.searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else {
+        filtered.sort((a, b) => a.featured - b.featured);
+      }
+
+      document.getElementById('productCountLabel').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'piece' : 'pieces'}`;
+
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((product) => {
+          const isSaved = state.wishlist.includes(product.id);
+          const swatches = product.colors
+            .map(
+              (c) => `
+              <span
+                title="${c.name}"
+                class="w-3.5 h-3.5 rounded-full border border-charcoal/20 inline-block"
+                style="background-color: ${c.hex};"
+              ></span>`
+            )
+            .join('');
+
+          return `
+            <article class="group animate-fade-in flex flex-col">
+              <!-- Image Container -->
+              <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sand mb-4 shadow-sm">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x800/E6DDD0/1A1A1A?text=${encodeURIComponent(product.category)}';"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <!-- Category Pill -->
+                <span class="absolute top-3.5 left-3.5 bg-cream/90 backdrop-blur-sm text-charcoal text-[10px] uppercase tracking-[0.14em] font-semibold px-3 py-1 rounded-full">
+                  ${product.category}
+                </span>
+                <!-- Wishlist Heart -->
+                <button
+                  onclick="toggleWishlist('${product.id}')"
+                  aria-label="Toggle wishlist"
+                  class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-cream/90 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-colors shadow-sm"
+                >
+                  <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-gold text-gold' : 'text-charcoal'}"></i>
+                </button>
+                <!-- Hover Quick Actions -->
+                <div class="absolute inset-x-3.5 bottom-3.5 flex gap-2 opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300">
+                  <button
+                    onclick="openQuickView('${product.id}')"
+                    class="flex-1 bg-cream/95 backdrop-blur-sm text-charcoal py-2.5 rounded-full text-[11px] uppercase tracking-wider font-medium hover:bg-white transition-colors shadow"
+                  >
+                    Quick View
+                  </button>
+                  <button
+                    onclick="quickAddToBag('${product.id}')"
+                    class="flex-1 bg-charcoal text-cream py-2.5 rounded-full text-[11px] uppercase tracking-wider font-medium hover:bg-gold transition-colors shadow"
+                  >
+                    Add to Bag
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product Info -->
+              <div class="flex items-start justify-between gap-3 mb-1.5">
+                <h3
+                  onclick="openQuickView('${product.id}')"
+                  class="font-serif text-lg text-charcoal leading-snug cursor-pointer hover:text-gold transition-colors"
+                >
+                  ${product.name}
+                </h3>
+                <span class="font-medium text-charcoal shrink-0">£${product.price.toFixed(0)}</span>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-muted mt-auto pt-1">
+                <div class="flex items-center gap-1.5">${swatches}</div>
+                <span class="text-[11px]">${product.sizes[0]} – ${product.sizes[product.sizes.length - 1]}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    // 6. QUICK VIEW MODAL
+    function openQuickView(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      state.quickViewProduct = product;
+      state.quickViewColor = product.colors[0].name;
+      state.quickViewSize = product.sizes[Math.min(1, product.sizes.length - 1)];
+      state.quickViewQty = 1;
+
+      renderQuickViewContent();
+      document.getElementById('quickViewModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function renderQuickViewContent() {
+      const p = state.quickViewProduct;
+      if (!p) return;
+
+      const colorButtons = p.colors
+        .map(
+          (c) => `
+          <button
+            onclick="selectQuickViewColor('${c.name}')"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs transition-all ${
+              state.quickViewColor === c.name
+                ? 'border-charcoal bg-charcoal text-cream'
+                : 'border-charcoal/20 bg-white text-charcoal hover:border-charcoal'
+            }"
+          >
+            <span class="w-3 h-3 rounded-full border border-charcoal/20" style="background-color:${c.hex}"></span>
+            ${c.name}
+          </button>
+        `
+        )
+        .join('');
+
+      const sizeButtons = p.sizes
+        .map(
+          (s) => `
+          <button
+            onclick="selectQuickViewSize('${s}')"
+            class="min-w-[46px] px-3 py-2 rounded-xl border text-xs font-medium transition-all ${
+              state.quickViewSize === s
+                ? 'border-charcoal bg-charcoal text-cream'
+                : 'border-charcoal/20 bg-white text-charcoal hover:border-charcoal'
+            }"
+          >
+            ${s}
+          </button>
+        `
+        )
+        .join('');
+
+      document.getElementById('quickViewContent').innerHTML = `
+        <div class="bg-sand aspect-[3/4] md:aspect-auto md:h-full max-h-[540px]">
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x800/E6DDD0/1A1A1A?text=${encodeURIComponent(p.category)}';"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">${p.category}</p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-charcoal leading-tight">${p.name}</h3>
+            <p class="font-serif text-2xl text-charcoal">£${p.price.toFixed(2)}</p>
+            <p class="text-sm text-muted leading-relaxed">${p.description}</p>
+
+            <!-- Color Selector -->
+            <div class="pt-2">
+              <p class="text-xs uppercase tracking-wider text-muted font-medium mb-2">Color: <span class="text-charcoal">${state.quickViewColor}</span></p>
+              <div class="flex flex-wrap gap-2">${colorButtons}</div>
+            </div>
+
+            <!-- Size Selector -->
+            <div>
+              <p class="text-xs uppercase tracking-wider text-muted font-medium mb-2">Size: <span class="text-charcoal">${state.quickViewSize}</span></p>
+              <div class="flex flex-wrap gap-2">${sizeButtons}</div>
+            </div>
+          </div>
+
+          <!-- Quantity & Add to Bag -->
+          <div class="flex items-center gap-3 pt-4 border-t border-charcoal/10">
+            <div class="flex items-center border border-charcoal/20 rounded-full bg-white">
+              <button onclick="changeQuickViewQty(-1)" class="px-3.5 py-2.5 text-charcoal hover:text-gold">-</button>
+              <span class="px-2 text-sm font-medium min-w-[24px] text-center">${state.quickViewQty}</span>
+              <button onclick="changeQuickViewQty(1)" class="px-3.5 py-2.5 text-charcoal hover:text-gold">+</button>
+            </div>
+            <button
+              onclick="addFromQuickView()"
+              class="flex-1 py-3 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors"
+            >
+              Add to Bag — £${(p.price * state.quickViewQty).toFixed(2)}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuickViewColor(color) {
+      state.quickViewColor = color;
+      renderQuickViewContent();
+    }
+
+    function selectQuickViewSize(size) {
+      state.quickViewSize = size;
+      renderQuickViewContent();
+    }
+
+    function changeQuickViewQty(delta) {
+      state.quickViewQty = Math.max(1, state.quickViewQty + delta);
+      renderQuickViewContent();
+    }
+
+    function addFromQuickView() {
+      const p = state.quickViewProduct;
+      if (!p) return;
+      addToCart(p.id, state.quickViewColor, state.quickViewSize, state.quickViewQty);
+      closeQuickView();
+      openCart();
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickViewModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 7. CART LOGIC & DRAWER
+    function quickAddToBag(productId) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      const defaultColor = p.colors[0].name;
+      const defaultSize = p.sizes[Math.min(1, p.sizes.length - 1)];
+      addToCart(p.id, defaultColor, defaultSize, 1);
+      openCart();
+    }
+
+    function addToCart(productId, color, size, qty) {
+      const existing = state.cart.find(
+        (item) => item.productId === productId && item.color === color && item.size === size
+      );
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ productId, color, size, qty });
+      }
+      saveCart();
+      updateBadges();
+      renderCart();
+      showToast('Added to your shopping bag');
+    }
+
+    function updateCartQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveCart();
+      updateBadges();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveCart();
+      updateBadges();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateBadges();
+      renderCart();
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, item) => {
+        const product = PRODUCTS.find((p) => p.id === item.productId);
+        return sum + (product ? product.price * item.qty : 0);
+      }, 0);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const subtotal = getCartSubtotal();
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+
+      document.getElementById('cartDrawerCount').textContent = totalItems;
+      document.getElementById('cartSubtotal').textContent = `£${subtotal.toFixed(2)}`;
+      document.getElementById('checkoutBtn').disabled = state.cart.length === 0;
+
+      // Free UK Delivery Progress
+      const progress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
+      document.getElementById('deliveryProgress').style.width = `${progress}%`;
+      const remaining = FREE_DELIVERY_THRESHOLD - subtotal;
+      document.getElementById('deliveryMessage').textContent =
+        remaining <= 0
+          ? 'You have unlocked Free UK Delivery!'
+          : `Add £${remaining.toFixed(2)} more for Free UK Delivery`;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <i data-lucide="shopping-bag" class="w-10 h-10 text-taupe mx-auto"></i>
+            <p class="font-serif text-xl text-charcoal">Your bag is empty</p>
+            <p class="text-xs text-muted">Explore our curated wardrobe essentials to get started.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = state.cart
+        .map((item, idx) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.productId);
+          if (!p) return '';
+          return `
+            <div class="flex gap-4 pb-5 border-b border-charcoal/10">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                class="w-20 h-24 object-cover rounded-xl bg-sand shrink-0"
+              />
+              <div class="flex-1 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="font-serif text-base text-charcoal leading-tight">${p.name}</h4>
+                    <p class="text-xs text-muted mt-0.5">${item.color} &middot; ${item.size}</p>
+                  </div>
+                  <button onclick="removeCartItem(${idx})" class="text-muted hover:text-charcoal" aria-label="Remove item">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between mt-3">
+                  <div class="flex items-center border border-charcoal/15 rounded-full bg-white">
+                    <button onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-1 text-xs">-</button>
+                    <span class="px-2 text-xs font-medium">${item.qty}</span>
+                    <button onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-1 text-xs">+</button>
+                  </div>
+                  <span class="text-sm font-medium text-charcoal">£${(p.price * item.qty).toFixed(2)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cartDrawerOverlay').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawerOverlay').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    // 8. WISHLIST LOGIC & DRAWER
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast('Removed from wishlist');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Saved to wishlist');
+      }
+      saveWishlist();
+      updateBadges();
+      renderProducts();
+      renderWishlist();
+    }
+    // 9. CHECKOUT MODAL (PROTECTED BY AUTH)
+    function openCheckoutModal() {
+      closeCart();
+      if (!state.currentUser) {
+        state.pendingCheckout = true;
+        openAuthModal('login', true);
+        return;
+      }
+      showCheckoutModalNow();
+    }
+
+    function showCheckoutModalNow() {
+      document.getElementById('checkoutTotal').textContent = `£${getCartSubtotal().toFixed(2)}`;
+      if (state.currentUser) {
+        document.getElementById('checkoutName').value = state.currentUser.name;
+        document.getElementById('checkoutEmail').value = state.currentUser.email;
+      }
+      document.getElementById('checkoutFormView').classList.remove('hidden');
+      document.getElementById('checkoutSuccessView').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 9B. AUTHENTICATION (LOGIN, SIGN UP, MY ACCOUNT, LOG OUT)
+    function updateAccountUI() {
+      const btnLabel = document.getElementById('accountBtnLabel');
+      const mobileSection = document.getElementById('mobileAccountSection');
+
+      if (state.currentUser) {
+        const firstName = state.currentUser.name.split(' ')[0];
+        btnLabel.textContent = firstName;
+        document.getElementById('dropdownUserName').textContent = state.currentUser.name;
+        document.getElementById('dropdownUserEmail').textContent = state.currentUser.email;
+        mobileSection.innerHTML = `
+          <button onclick="openMyAccountModal(); closeMobileMenu();" class="flex-1 py-2.5 px-4 rounded-full bg-sand text-charcoal text-xs uppercase tracking-wider font-medium">
+            My Account (${firstName})
+          </button>
+          <button onclick="logout(); closeMobileMenu();" class="py-2.5 px-4 rounded-full border border-red-200 text-red-700 text-xs uppercase tracking-wider font-medium">
+            Log Out
+          </button>
+        `;
+      } else {
+        btnLabel.textContent = 'Log In';
+        mobileSection.innerHTML = `
+          <button onclick="openAuthModal('login', false); closeMobileMenu();" class="flex-1 py-2.5 px-4 rounded-full bg-charcoal text-cream text-xs uppercase tracking-wider font-medium">
+            Log In
+          </button>
+          <button onclick="openAuthModal('signup', false); closeMobileMenu();" class="flex-1 py-2.5 px-4 rounded-full border border-charcoal/20 text-charcoal text-xs uppercase tracking-wider font-medium">
+            Sign Up
+          </button>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function handleAccountBtnClick() {
+      if (state.currentUser) {
+        document.getElementById('accountDropdown').classList.toggle('hidden');
+      } else {
+        state.pendingCheckout = false;
+        openAuthModal('login', false);
+      }
+    }
+
+    function closeAccountDropdown() {
+      document.getElementById('accountDropdown').classList.add('hidden');
+    }
+
+    function openAuthModal(tab = 'login', fromCheckout = false) {
+      document.getElementById('authCheckoutBanner').classList.toggle('hidden', !fromCheckout);
+      clearAuthMessage();
+      switchAuthTab(tab);
+      document.getElementById('authModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+
+      document.getElementById('tabLoginBtn').className = isLogin
+        ? 'py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all bg-charcoal text-cream shadow-sm'
+        : 'py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all text-charcoal/70 hover:text-charcoal';
+
+      document.getElementById('tabSignupBtn').className = !isLogin
+        ? 'py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all bg-charcoal text-cream shadow-sm'
+        : 'py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all text-charcoal/70 hover:text-charcoal';
+
+      clearAuthMessage();
+    }
+
+    function showAuthMessage(text, isError = true) {
+      const box = document.getElementById('authMessage');
+      box.textContent = text;
+      box.className = isError
+        ? 'mb-4 px-4 py-2.5 rounded-xl text-xs font-medium bg-red-50 text-red-700 border border-red-200'
+        : 'mb-4 px-4 py-2.5 rounded-xl text-xs font-medium bg-green-50 text-green-800 border border-green-200';
+      box.classList.remove('hidden');
+    }
+
+    function clearAuthMessage() {
+      document.getElementById('authMessage').classList.add('hidden');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      const user = state.users.find((u) => u.email.toLowerCase() === email && u.password === password);
+      if (!user) {
+        showAuthMessage('Invalid email or password. Try the demo account or sign up.', true);
+        return;
+      }
+
+      completeLogin(user, `Welcome back, ${user.name.split(' ')[0]}!`);
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const password = document.getElementById('signupPassword').value;
+      const confirm = document.getElementById('signupConfirmPassword').value;
+
+      if (password !== confirm) {
+        showAuthMessage('Passwords do not match. Please try again.', true);
+        return;
+      }
+      if (state.users.some((u) => u.email.toLowerCase() === email)) {
+        showAuthMessage('An account with this email already exists. Please log in.', true);
+        return;
+      }
+
+      const newUser = { name, email, password };
+      state.users.push(newUser);
+      saveUsers();
+      completeLogin(newUser, `Account created! Welcome, ${name.split(' ')[0]}.`);
+    }
+
+    function completeLogin(user, toastMsg) {
+      state.currentUser = user;
+      localStorage.setItem(STORAGE_KEYS.SESSION, user.email.toLowerCase());
+      updateAccountUI();
+      showToast(toastMsg);
+      document.getElementById('loginForm').reset();
+      document.getElementById('signupForm').reset();
+      closeAuthModal();
+
+      if (state.pendingCheckout && state.cart.length > 0) {
+        state.pendingCheckout = false;
+        showCheckoutModalNow();
+      } else {
+        state.pendingCheckout = false;
+      }
+    }
+
+    function logout() {
+      state.currentUser = null;
+      state.pendingCheckout = false;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      updateAccountUI();
+      showToast('You have been logged out');
+    }
+
+    function openMyAccountModal() {
+      if (!state.currentUser) {
+        openAuthModal('login', false);
+        return;
+      }
+      document.getElementById('myAccountName').textContent = state.currentUser.name;
+      document.getElementById('myAccountEmail').textContent = state.currentUser.email;
+
+      const userOrders = state.orders.filter(
+        (o) => o.email.toLowerCase() === state.currentUser.email.toLowerCase()
+      );
+      const listEl = document.getElementById('orderHistoryList');
+
+      if (userOrders.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 bg-white rounded-2xl border border-charcoal/10">
+            <p class="text-sm text-muted">No orders placed yet.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = userOrders
+          .map(
+            (o) => `
+            <div class="p-4 rounded-2xl bg-white border border-charcoal/10 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-semibold text-gold uppercase tracking-wider">Order #${o.ref}</p>
+                <p class="text-xs text-muted mt-0.5">${o.date} &middot; ${o.itemCount} ${o.itemCount === 1 ? 'item' : 'items'}</p>
+              </div>
+              <span class="font-serif text-lg font-semibold text-charcoal">£${Number(o.total).toFixed(2)}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      document.getElementById('myAccountModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeMyAccountModal() {
+      document.getElementById('myAccountModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 10. BADGES & TOAST
+    function updateBadges() {
+      const cartCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartBadge').textContent = cartCount;
+
+      const wishlistBadge = document.getElementById('wishlistBadge');
+      wishlistBadge.textContent = state.wishlist.length;
+      wishlistBadge.classList.toggle('hidden', state.wishlist.length === 0);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
